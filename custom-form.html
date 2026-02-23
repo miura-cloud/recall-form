@@ -683,12 +683,29 @@ document.getElementById('recallForm').addEventListener('submit', async function(
   };
 
   try {
-    fetch(GAS_URL, {
+    const res = await fetch(GAS_URL, {
       method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
-    }).catch(() => {});
+    });
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`);
+    }
+
+    let result;
+    try {
+      result = await res.json();
+    } catch (_) {
+      throw new Error('Invalid JSON from server');
+    }
+
+    if (result.result !== 'success') {
+      const msg = result.message || '送信に失敗しました。しばらく経ってから再度お試しください。';
+      showStatus('error', `⚠ ${msg}`);
+      return;
+    }
+
     showStatus('success', '✓ 回収申請を受け付けました。3営業日以内に担当者よりご連絡いたします。');
     form.reset();
     fill.style.width = '0%';
