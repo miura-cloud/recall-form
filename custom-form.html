@@ -683,7 +683,7 @@ document.getElementById('recallForm').addEventListener('submit', async function(
   };
 
   try {
-    await fetch(GAS_URL, {
+    fetch(GAS_URL, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
