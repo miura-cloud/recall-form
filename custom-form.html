@@ -688,7 +688,7 @@ document.getElementById('recallForm').addEventListener('submit', async function(
       mode: 'no-cors',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
-    });
+    }).catch(() => {});
     showStatus('success', '✓ 回収申請を受け付けました。3営業日以内に担当者よりご連絡いたします。');
     form.reset();
     fill.style.width = '0%';
