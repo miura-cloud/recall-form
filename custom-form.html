@@ -607,7 +607,7 @@
 </div>
 
 <script>
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbwlWCpNlcWhc-49D1c_JlMgtvyE7B2AYsVq4GmftqS_U5xVfI9Ci3TtvgDrMJCt43_OBQ/exec';
+const GAS_URL = 'AKfycbwlWCpNlcWhc-49D1c_JlMgtvyE7B2AYsVq4GmftqS_U5xVfI9Ci3TtvgDrMJCt43_OBQ';
 
 // 被害あり → 警告表示
 document.querySelectorAll('[name="hasDamage"]').forEach(radio => {
@@ -683,7 +683,7 @@ document.getElementById('recallForm').addEventListener('submit', async function(
   };
 
   try {
-    const res = await fetch(GAS_URL, {
+    const res = fetch(GAS_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload),
