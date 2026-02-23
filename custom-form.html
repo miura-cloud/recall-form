@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>製品回収フォーム</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg:            #F4F6F8;
@@ -18,8 +18,8 @@
     --border:        #DDE1E7;
     --section-bg:    #F9FAFB;
     --radius:        4px;
-    --font-display:  'Cormorant Garamond', Georgia, serif;
-    --font-body:     'DM Sans', sans-serif;
+    --font-display:  'Noto Sans JP', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --font-body:     'Noto Sans JP', system-ui, -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
     --transition:    0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
 
@@ -38,35 +38,35 @@
 
   /* ============ アラートバナー ============ */
   .alert-banner {
-    width: min(720px, 100%);
-    background: var(--accent);
-    color: #fff;
-    border-radius: var(--radius);
-    padding: 1rem 1.5rem;
     display: flex;
     align-items: flex-start;
-    gap: 0.875rem;
-    margin-bottom: 1.25rem;
-    animation: slideDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+    gap: 0.75rem;
+    padding: 1rem 0 0;
+    background: transparent;
   }
 
-  @keyframes slideDown {
-    from { opacity: 0; transform: translateY(-12px); }
-    to   { opacity: 1; transform: translateY(0); }
+  .alert-icon {
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+    color: var(--accent);
   }
-
-  .alert-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 0.1rem; }
 
   .alert-text strong {
     display: block;
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
-    margin-bottom: 0.2rem;
+    margin-bottom: 0.25rem;
+    color: var(--ink);
   }
 
-  .alert-text p { font-size: 0.8125rem; line-height: 1.6; opacity: 0.92; }
+  .alert-text p {
+    font-size: 0.8125rem;
+    line-height: 1.65;
+    color: var(--ink-muted);
+  }
 
   /* ============ カード ============ */
   .card {
@@ -86,8 +86,8 @@
 
   /* ---- カードヘッダー ---- */
   .card-header {
-    padding: 2.5rem 3rem 2rem;
-    border-bottom: 1px solid var(--border);
+    padding: 2rem 3rem 0rem;
+    /* border-bottom: 1px solid var(--border); */
     position: relative;
   }
 
@@ -96,7 +96,30 @@
     position: absolute;
     top: 0; left: 0; right: 0;
     height: 4px;
-    background: linear-gradient(90deg, var(--accent-dark), var(--accent) 60%, #E74C3C);
+    background: var(--accent);
+  }
+
+  .brand-divider {
+    position: relative;
+    padding-bottom: 0.75rem;
+    margin-bottom: 1.75rem;
+    text-align: center;
+  }
+
+  .brand-divider::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .brand-divider img {
+    display: block;
+    margin: 0 auto;
+    height: 55px;
   }
 
   .eyebrow {
@@ -167,7 +190,7 @@
   /* ============ セクション ============ */
   .section {
     padding: 2rem 3rem;
-    border-bottom: 1px solid var(--border);
+    /* border-bottom: 1px solid var(--border); */
   }
 
   .section-title {
@@ -217,7 +240,7 @@
 
   .field:focus-within label.field-label { color: var(--accent); }
 
-  .req { color: var(--accent); margin-left: 2px; }
+  .req { color: #b71c1c; margin-left: 2px; }
 
   input[type="text"],
   input[type="email"],
@@ -228,7 +251,7 @@
     font-family: var(--font-body);
     font-size: 0.9375rem;
     font-weight: 400;
-    color: var(--ink);
+    color: #bdbdbd;
     background: transparent;
     border: none;
     border-bottom: 1.5px solid var(--border);
@@ -241,8 +264,15 @@
   }
 
   input::placeholder, textarea::placeholder { color: #CBD0D8; }
+  input:not(:placeholder-shown),
+  textarea:not(:placeholder-shown) { color: #000; }
+  select { color: #000; }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-  textarea { resize: vertical; min-height: 90px; }
+  textarea { resize: vertical; min-height: 75px; }
+
+  #damageDetail {
+    font-size: 0.775rem;
+  }
 
   select {
     cursor: pointer;
@@ -343,7 +373,7 @@
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #fff;
-    background: var(--accent);
+    background: #3c5282;
     border: none;
     padding: 0.9rem 2.25rem;
     cursor: pointer;
@@ -355,9 +385,9 @@
   }
 
   .btn-submit:hover {
-    background: var(--accent-dark);
+    background: #32456f;
     transform: translateY(-1px);
-    box-shadow: 0 4px 16px rgba(156,142,0,0.35);
+    box-shadow: 0 4px 16px rgba(60,82,130,0.35);
   }
 
   .btn-submit:active { transform: translateY(0); box-shadow: none; }
@@ -393,35 +423,31 @@
 </head>
 <body>
 
-<!-- 注意アラートバナー -->
-<div class="alert-banner" role="alert">
-  <span class="alert-icon">&#9888;</span>
-  <div class="alert-text">
-    <strong>リコール・製品回収のご案内</strong>
-    <p>対象製品をお持ちのお客様は、ただちに使用を中止し、下記フォームよりご申請ください。回収・返金対応は順次ご連絡いたします。</p>
-  </div>
-</div>
-
 <div class="card" role="main">
 
   <!-- ヘッダー -->
   <div class="card-header">
-    <p class="eyebrow">製品回収申請フォーム</p>
-    <h1>回収申請は<br><em>こちらから</em></h1>
-    <p class="subtitle">
-      必須項目（<span style="color:var(--accent)">*</span>）をすべてご入力の上、送信してください。<br>
-      受付後、担当窓口より3営業日以内にご連絡いたします。
-    </p>
+    <div class="brand-divider">
+      <img src="img/GOKUMIN_logo 1.svg" alt="GOKUMIN ロゴ">
+    </div>
+    <h1>製品回収申請フォーム</h1>
+    <div class="alert-banner" role="alert">
+      <!-- <span class="alert-icon">&#9888;</span> -->
+      <div class="alert-text">
+        <strong>リコール・製品回収のご案内</strong>
+        <p>対象製品をお持ちのお客様は、ただちに使用を中止し、下記フォームよりご申請ください。回収・返金対応は順次ご連絡いたします。</p>
+      </div>
+    </div>
   </div>
 
   <!-- プログレスバー -->
-  <div class="progress-wrap">
+  <!-- <div class="progress-wrap">
     <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
     <div class="progress-meta">
       <span id="progressLabel">入力状況: 0 / 7 項目</span>
       <span id="progressPct">0%</span>
     </div>
-  </div>
+  </div> -->
 
   <form id="recallForm" novalidate>
 
@@ -568,7 +594,7 @@
       <div class="footer-row">
         <button type="submit" class="btn-submit" id="submitBtn">
           <div class="spinner" aria-hidden="true"></div>
-          <span class="btn-text">回収を申請する →</span>
+          <span class="btn-text">回収を申請する</span>
         </button>
         <p class="notice">
           ご入力いただいた個人情報は、製品回収・お客様対応の目的のみに使用し、<br>
@@ -581,7 +607,7 @@
 </div>
 
 <script>
-const GAS_URL = 'https://script.google.com/macros/s/AKfycbyS08TFgpKyp5ANBf1ug0a8PdRMAJXfvkkNj1Yj0upm6kF20k7F8Jjioy0QanQ1zdEFGA/exec';
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbwlWCpNlcWhc-49D1c_JlMgtvyE7B2AYsVq4GmftqS_U5xVfI9Ci3TtvgDrMJCt43_OBQ/exec';
 
 // 被害あり → 警告表示
 document.querySelectorAll('[name="hasDamage"]').forEach(radio => {
