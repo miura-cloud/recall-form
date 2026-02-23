@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>製品回収フォーム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:            #F4F6F8;
+    --surface:       #FFFFFF;
+    --ink:           #1A1E24;
+    --ink-muted:     #6B7280;
+    --accent:        #9c8e00;
+    --accent-light:  #F5F2D0;
+    --accent-dark:   #6e6400;
+    --border:        #DDE1E7;
+    --section-bg:    #F9FAFB;
+    --radius:        4px;
+    --font-display:  'Cormorant Garamond', Georgia, serif;
+    --font-body:     'DM Sans', sans-serif;
+    --transition:    0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 300;
+    min-height: 100vh;
+    display: grid;
+    place-items: start center;
+    padding: 2.5rem 1rem 4rem;
+  }
+
+  /* ============ アラートバナー ============ */
+  .alert-banner {
+    width: min(720px, 100%);
+    background: var(--accent);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.875rem;
+    margin-bottom: 1.25rem;
+    animation: slideDown 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes slideDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .alert-icon { font-size: 1.25rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+  .alert-text strong {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 0.2rem;
+  }
+
+  .alert-text p { font-size: 0.8125rem; line-height: 1.6; opacity: 0.92; }
+
+  /* ============ カード ============ */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    width: min(720px, 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.07);
+    overflow: hidden;
+    animation: slideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- カードヘッダー ---- */
+  .card-header {
+    padding: 2.5rem 3rem 2rem;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+  }
+
+  .card-header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent) 60%, #E74C3C);
+  }
+
+  .eyebrow {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 1.25rem;
+    height: 1.5px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: clamp(1.875rem, 4vw, 2.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  h1 em { font-style: italic; color: var(--accent); }
+
+  .subtitle {
+    margin-top: 0.75rem;
+    font-size: 0.8125rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  /* ============ プログレスバー ============ */
+  .progress-wrap {
+    padding: 1.25rem 3rem 0;
+  }
+
+  .progress-track {
+    height: 3px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+    transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 0%;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.4rem;
+  }
+
+  .progress-meta span { font-size: 0.6875rem; color: var(--ink-muted); letter-spacing: 0.04em; }
+
+  /* ============ セクション ============ */
+  .section {
+    padding: 2rem 3rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-title {
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-title::before {
+    content: attr(data-num);
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    height: 1.375rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.625rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ============ グリッド・フィールド ============ */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem 1.5rem;
+  }
+
+  .field { display: flex; flex-direction: column; gap: 0.4rem; }
+  .field.span-full { grid-column: 1 / -1; }
+
+  label.field-label {
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    transition: color var(--transition);
+  }
+
+  .field:focus-within label.field-label { color: var(--accent); }
+
+  .req { color: var(--accent); margin-left: 2px; }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="tel"],
+  input[type="date"],
+  select,
+  textarea {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    color: var(--ink);
+    background: transparent;
+    border: none;
+    border-bottom: 1.5px solid var(--border);
+    border-radius: 0;
+    padding: 0.5rem 0;
+    outline: none;
+    transition: border-color var(--transition);
+    width: 100%;
+    -webkit-appearance: none;
+  }
+
+  input::placeholder, textarea::placeholder { color: #CBD0D8; }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 90px; }
+
+  select {
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7' viewBox='0 0 12 7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7280' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.25rem center;
+    padding-right: 1.75rem;
+  }
+
+  /* ---- ラジオ・チェック ---- */
+  .radio-group, .check-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding-top: 0.25rem;
+  }
+
+  .radio-group label,
+  .check-group label {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    cursor: pointer;
+    padding: 0.375rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    transition: background var(--transition), border-color var(--transition), color var(--transition);
+    user-select: none;
+  }
+
+  .radio-group input[type="radio"],
+  .check-group input[type="checkbox"] { display: none; }
+
+  .radio-group label:has(input:checked),
+  .check-group label:has(input:checked) {
+    background: var(--accent-light);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* ---- 被害あり 警告ハイライト ---- */
+  .damage-warning {
+    display: none;
+    background: #FFF8F0;
+    border: 1px solid #F39C12;
+    border-radius: var(--radius);
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+    color: #7D4E0A;
+    line-height: 1.6;
+  }
+
+  .damage-warning.show { display: block; animation: fadeIn 0.3s ease both; }
+
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ============ フッター ============ */
+  .card-footer {
+    padding: 2rem 3rem 2.5rem;
+    background: var(--section-bg);
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .status {
+    font-size: 0.8125rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius);
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    line-height: 1.5;
+  }
+
+  .status.show { display: flex; animation: fadeIn 0.3s ease both; }
+  .status.success { background: #EBF5EE; color: #1E6E40; border: 1px solid #A8D8B4; }
+  .status.error   { background: #FDECEA; color: #B71C1C; border: 1px solid #F5C6C6; }
+
+  .footer-row {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-submit {
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    padding: 0.9rem 2.25rem;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: background var(--transition), transform 0.15s ease, box-shadow var(--transition);
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .btn-submit:hover {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(156,142,0,0.35);
+  }
+
+  .btn-submit:active { transform: translateY(0); box-shadow: none; }
+  .btn-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+  .btn-submit span { position: relative; z-index: 1; }
+
+  .spinner {
+    width: 14px; height: 14px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+    display: none;
+  }
+  .btn-submit.loading .spinner { display: block; }
+  .btn-submit.loading .btn-text { opacity: 0; position: absolute; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .notice {
+    font-size: 0.6875rem;
+    color: var(--ink-muted);
+    line-height: 1.65;
+  }
+
+  /* ============ レスポンシブ ============ */
+  @media (max-width: 560px) {
+    .card-header, .section, .card-footer, .progress-wrap { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .form-grid { grid-template-columns: 1fr; }
+    h1 { font-size: 1.75rem; }
+    .footer-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 注意アラートバナー -->
+<div class="alert-banner" role="alert">
+  <span class="alert-icon">&#9888;</span>
+  <div class="alert-text">
+    <strong>リコール・製品回収のご案内</strong>
+    <p>対象製品をお持ちのお客様は、ただちに使用を中止し、下記フォームよりご申請ください。回収・返金対応は順次ご連絡いたします。</p>
+  </div>
+</div>
+
+<div class="card" role="main">
+
+  <!-- ヘッダー -->
+  <div class="card-header">
+    <p class="eyebrow">製品回収申請フォーム</p>
+    <h1>回収申請は<br><em>こちらから</em></h1>
+    <p class="subtitle">
+      必須項目（<span style="color:var(--accent)">*</span>）をすべてご入力の上、送信してください。<br>
+      受付後、担当窓口より3営業日以内にご連絡いたします。
+    </p>
+  </div>
+
+  <!-- プログレスバー -->
+  <div class="progress-wrap">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="progress-meta">
+      <span id="progressLabel">入力状況: 0 / 7 項目</span>
+      <span id="progressPct">0%</span>
+    </div>
+  </div>
+
+  <form id="recallForm" novalidate>
+
+    <!-- ① 購入者情報 -->
+    <div class="section">
+      <p class="section-title" data-num="1">購入者情報</p>
+      <div class="form-grid">
+
+        <div class="field">
+          <label class="field-label" for="lastName">姓<span class="req">*</span></label>
+          <input type="text" id="lastName" name="lastName" placeholder="山田" required autocomplete="family-name">
+        </div>
+        <div class="field">
+          <label class="field-label" for="firstName">名<span class="req">*</span></label>
+          <input type="text" id="firstName" name="firstName" placeholder="太郎" required autocomplete="given-name">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="phone">電話番号<span class="req">*</span></label>
+          <input type="tel" id="phone" name="phone" placeholder="090-0000-0000" required autocomplete="tel">
+        </div>
+        <div class="field">
+          <label class="field-label" for="email">メールアドレス<span class="req">*</span></label>
+          <input type="email" id="email" name="email" placeholder="taro.yamada@example.com" required autocomplete="email">
+        </div>
+
+        <div class="field span-full">
+          <label class="field-label" for="zip">郵便番号<span class="req">*</span></label>
+          <input type="text" id="zip" name="zip" placeholder="000-0000" required maxlength="8" style="max-width:200px">
+        </div>
+        <div class="field span-full">
+          <label class="field-label" for="address">住所<span class="req">*</span></label>
+          <input type="text" id="address" name="address" placeholder="東京都渋谷区〇〇1-2-3" required autocomplete="street-address">
+        </div>
+        <div class="field span-full">
+          <label class="field-label" for="addressDetail">建物名・部屋番号</label>
+          <input type="text" id="addressDetail" name="addressDetail" placeholder="〇〇マンション 101号室" autocomplete="address-line2">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ② 製品情報 -->
+    <div class="section">
+      <p class="section-title" data-num="2">製品情報</p>
+      <div class="form-grid">
+
+        <div class="field span-full">
+          <label class="field-label" for="productName">製品名 / 型番<span class="req">*</span></label>
+          <input type="text" id="productName" name="productName" placeholder="例：〇〇シリーズ　AB-1234" required>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="serialNo">シリアル番号 / 製造番号</label>
+          <input type="text" id="serialNo" name="serialNo" placeholder="製品底面または取扱説明書に記載">
+        </div>
+        <div class="field">
+          <label class="field-label" for="purchaseDate">購入日</label>
+          <input type="date" id="purchaseDate" name="purchaseDate">
+        </div>
+
+        <div class="field span-full">
+          <label class="field-label" for="purchaseStore">購入先</label>
+          <input type="text" id="purchaseStore" name="purchaseStore" placeholder="例：〇〇電機 渋谷店 / Amazon">
+        </div>
+
+        <div class="field span-full">
+          <label class="field-label">所有台数</label>
+          <div class="radio-group" role="radiogroup">
+            <label><input type="radio" name="units" value="1台"><span>1台</span></label>
+            <label><input type="radio" name="units" value="2台"><span>2台</span></label>
+            <label><input type="radio" name="units" value="3台以上"><span>3台以上</span></label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ③ 回収・対応方法 -->
+    <div class="section">
+      <p class="section-title" data-num="3">回収・対応方法</p>
+      <div class="form-grid">
+
+        <div class="field span-full">
+          <label class="field-label">回収方法<span class="req">*</span></label>
+          <div class="radio-group" role="radiogroup">
+            <label><input type="radio" name="returnMethod" value="訪問回収" required><span>訪問回収（スタッフが伺います）</span></label>
+            <label><input type="radio" name="returnMethod" value="着払い郵送"><span>着払い郵送（送付キット送付）</span></label>
+            <label><input type="radio" name="returnMethod" value="店頭持込"><span>店頭持込</span></label>
+          </div>
+        </div>
+
+        <div class="field span-full">
+          <label class="field-label">希望対応<span class="req">*</span></label>
+          <div class="radio-group" role="radiogroup">
+            <label><input type="radio" name="compensation" value="返金" required><span>返金</span></label>
+            <label><input type="radio" name="compensation" value="代替品交換"><span>代替品交換</span></label>
+            <label><input type="radio" name="compensation" value="修理対応"><span>修理対応</span></label>
+            <label><input type="radio" name="compensation" value="担当者に一任"><span>担当者に一任</span></label>
+          </div>
+        </div>
+
+        <div class="field span-full">
+          <label class="field-label">希望連絡方法（複数選択可）</label>
+          <div class="check-group">
+            <label><input type="checkbox" name="contactPref" value="電話"><span>電話</span></label>
+            <label><input type="checkbox" name="contactPref" value="メール"><span>メール</span></label>
+            <label><input type="checkbox" name="contactPref" value="どちらでも可"><span>どちらでも可</span></label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ④ 症状・被害報告 -->
+    <div class="section">
+      <p class="section-title" data-num="4">症状・被害報告</p>
+      <div class="form-grid">
+
+        <div class="field span-full">
+          <label class="field-label">異常・症状の発生<span class="req">*</span></label>
+          <div class="radio-group" role="radiogroup">
+            <label><input type="radio" name="hasDamage" value="あり" id="damageYes" required><span>あり（異音・発熱・破損など）</span></label>
+            <label><input type="radio" name="hasDamage" value="なし" id="damageNo"><span>なし（未使用・正常動作中）</span></label>
+          </div>
+        </div>
+
+        <div class="field span-full damage-warning" id="damageWarning">
+          &#9888; 人身被害や火災が発生した場合は、フォーム送信後すぐにお電話でもご連絡ください。<br>
+          <strong>緊急窓口：0120-XXX-XXX（平日 9:00〜18:00）</strong>
+        </div>
+
+        <div class="field span-full">
+          <label class="field-label" for="damageDetail">症状・状況の詳細</label>
+          <textarea id="damageDetail" name="damageDetail" placeholder="発生した症状、日時、状況などをできるだけ詳しくご記入ください。人身被害・財物への被害がある場合も必ずご記入ください。"></textarea>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- フッター -->
+    <div class="card-footer">
+      <div class="status" id="statusMsg" role="alert" aria-live="polite"></div>
+      <div class="footer-row">
+        <button type="submit" class="btn-submit" id="submitBtn">
+          <div class="spinner" aria-hidden="true"></div>
+          <span class="btn-text">回収を申請する →</span>
+        </button>
+        <p class="notice">
+          ご入力いただいた個人情報は、製品回収・お客様対応の目的のみに使用し、<br>
+          適切に管理いたします。
+        </p>
+      </div>
+    </div>
+
+  </form>
+</div>
+
+<script>
+const GAS_URL = 'https://script.google.com/macros/s/AKfycbyS08TFgpKyp5ANBf1ug0a8PdRMAJXfvkkNj1Yj0upm6kF20k7F8Jjioy0QanQ1zdEFGA/exec';
+
+// 被害あり → 警告表示
+document.querySelectorAll('[name="hasDamage"]').forEach(radio => {
+  radio.addEventListener('change', () => {
+    document.getElementById('damageWarning').classList.toggle(
+      'show', document.getElementById('damageYes').checked
+    );
+  });
+});
+
+// プログレスバー（必須7項目）
+const fill = document.getElementById('progressFill');
+const plbl = document.getElementById('progressLabel');
+const ppct = document.getElementById('progressPct');
+const TOTAL = 7;
+
+function updateProgress() {
+  const f = document.getElementById('recallForm');
+  let done = 0;
+  done += f.lastName.value.trim()    ? 1 : 0;
+  done += f.firstName.value.trim()   ? 1 : 0;
+  done += f.phone.value.trim()       ? 1 : 0;
+  done += f.email.value.trim()       ? 1 : 0;
+  done += f.address.value.trim()     ? 1 : 0;
+  done += f.productName.value.trim() ? 1 : 0;
+  done += f.querySelector('[name="returnMethod"]:checked') ? 1 : 0;
+  const pct = Math.round((done / TOTAL) * 100);
+  fill.style.width = pct + '%';
+  plbl.textContent = `入力状況: ${done} / ${TOTAL} 項目`;
+  ppct.textContent = pct + '%';
+}
+
+document.getElementById('recallForm').addEventListener('input',  updateProgress);
+document.getElementById('recallForm').addEventListener('change', updateProgress);
+
+// フォーム送信
+document.getElementById('recallForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn  = document.getElementById('submitBtn');
+
+  if (!form.checkValidity()) {
+    showStatus('error', '⚠ 必須項目が未入力または入力内容に誤りがあります。ご確認ください。');
+    form.reportValidity();
+    return;
+  }
+
+  btn.disabled = true;
+  btn.classList.add('loading');
+  document.getElementById('statusMsg').className = 'status';
+
+  const contactPrefs = [...form.querySelectorAll('[name="contactPref"]:checked')].map(c => c.value);
+
+  const payload = {
+    timestamp:     new Date().toLocaleString('ja-JP'),
+    lastName:      form.lastName.value.trim(),
+    firstName:     form.firstName.value.trim(),
+    phone:         form.phone.value.trim(),
+    email:         form.email.value.trim(),
+    zip:           form.zip.value.trim(),
+    address:       form.address.value.trim(),
+    addressDetail: form.addressDetail.value.trim(),
+    productName:   form.productName.value.trim(),
+    serialNo:      form.serialNo.value.trim(),
+    purchaseDate:  form.purchaseDate.value,
+    purchaseStore: form.purchaseStore.value.trim(),
+    units:         form.querySelector('[name="units"]:checked')?.value || '',
+    returnMethod:  form.querySelector('[name="returnMethod"]:checked')?.value || '',
+    compensation:  form.querySelector('[name="compensation"]:checked')?.value || '',
+    contactPref:   contactPrefs.join('、'),
+    hasDamage:     form.querySelector('[name="hasDamage"]:checked')?.value || '',
+    damageDetail:  form.damageDetail.value.trim(),
+  };
+
+  try {
+    await fetch(GAS_URL, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    showStatus('success', '✓ 回収申請を受け付けました。3営業日以内に担当者よりご連絡いたします。');
+    form.reset();
+    fill.style.width = '0%';
+    plbl.textContent = `入力状況: 0 / ${TOTAL} 項目`;
+    ppct.textContent = '0%';
+    document.getElementById('damageWarning').classList.remove('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  } catch (err) {
+    showStatus('error', '⚠ 送信に失敗しました。しばらく経ってから再度お試しいただくか、電話窓口へお問い合わせください。');
+    console.error(err);
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+  }
+});
+
+function showStatus(type, text) {
+  const el = document.getElementById('statusMsg');
+  el.textContent = text;
+  el.className = `status ${type} show`;
+}
+</script>
+</body>
+</html>
