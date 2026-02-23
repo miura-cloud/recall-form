@@ -17,22 +17,6 @@
 
 const SHEET_NAME = '回収申請';  // ← シート名を変更可能
 
-/**
- * CORS ヘッダーを付けた JSON レスポンスを返すヘルパー
- */
-function createCorsJsonResponse(obj) {
-  const output = ContentService
-    .createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
-
-  // 必要に応じてオリジンを絞る（例: 'https://example.com'）
-  output.setHeader('Access-Control-Allow-Origin', '*');
-  output.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  output.setHeader('Access-Control-Allow-Headers', 'Content-Type');
-
-  return output;
-}
-
 /** POST リクエストを受け取るエントリーポイント */
 function doPost(e) {
   const lock = LockService.getScriptLock();
@@ -60,7 +44,7 @@ function doPost(e) {
       sheet.setFrozenRows(1); // ヘッダー固定
     }
 
-    // JSON パース（フロントからは text/plain として JSON 文字列が送られてくる想定）
+    // JSON パース
     const data = JSON.parse(e.postData.contents);
 
     // 1行追加
@@ -85,10 +69,14 @@ function doPost(e) {
       data.damageDetail  || '',
     ]);
 
-    return createCorsJsonResponse({ result: 'success' });
+    return ContentService
+      .createTextOutput(JSON.stringify({ result: 'success' }))
+      .setMimeType(ContentService.MimeType.JSON);
 
   } catch (err) {
-    return createCorsJsonResponse({ result: 'error', message: err.message });
+    return ContentService
+      .createTextOutput(JSON.stringify({ result: 'error', message: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
 
   } finally {
     lock.releaseLock();
@@ -97,5 +85,5 @@ function doPost(e) {
 
 /** GET リクエスト（動作確認用）*/
 function doGet() {
-  return createCorsJsonResponse({ result: 'ok', message: '✅ GAS is running correctly.' });
+  return ContentService.createTextOutput('✅ GAS is running correctly.');
 }
